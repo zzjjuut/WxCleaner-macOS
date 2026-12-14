@@ -235,6 +235,30 @@ def test_mousewheel_on_internal_label_text_scrolls_rows(tk_root):
         root.update_idletasks()
 
 
+def test_clearing_rows_resets_scroll_region_and_position(tk_root):
+    root = tk_root
+    table = None
+    try:
+        table = _make_scrollable_table(root)
+        table._canvas.yview_moveto(1.0)
+        root.update()
+
+        assert table._canvas.yview()[0] > 0.0
+
+        table.clear()
+        root.update()
+
+        _, _, _, scroll_height = map(
+            float, table._canvas.cget("scrollregion").split(),
+        )
+        assert scroll_height == 0
+        assert table._canvas.yview()[0] == 0.0
+    finally:
+        if table is not None:
+            table.destroy()
+        root.update_idletasks()
+
+
 def test_macos_canvas_uses_native_scroll_increment(tk_root):
     table = None
     try:

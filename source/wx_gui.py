@@ -224,6 +224,8 @@ class FileTable(ctk.CTkFrame):
         self.rows.clear()
         self.selected.clear()
         self._last_idx = None
+        self._canvas.configure(scrollregion=(0, 0, max(self._canvas.winfo_width(), 1), 0))
+        self._canvas.yview_moveto(0)
 
     def get_children(self):
         return list(range(len(self.rows)))

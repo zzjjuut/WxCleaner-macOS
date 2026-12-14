@@ -28,6 +28,7 @@ def test_version_metadata_is_consistent_everywhere():
 
 
 def test_release_build_automation_is_checked_in():
+    version = _app_version()
     build_script = ROOT / "scripts" / "build_release.sh"
     assert build_script.exists()
     script = build_script.read_text()
@@ -37,6 +38,7 @@ def test_release_build_automation_is_checked_in():
     assert "PYTHON_BOOTSTRAP" in script
     assert "import tkinter" in script
     assert "COPYFILE_DISABLE=1 ditto -c -k --norsrc --keepParent" in script
+    assert f'APP_VERSION="${{APP_VERSION:-{version}}}"' in script
 
     workflow = ROOT / ".github" / "workflows" / "ci.yml"
     assert workflow.exists()
